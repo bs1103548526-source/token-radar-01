@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Token Launch Radar</h1>
+    <p class="sub">Protocols that record no token yet, ranked by what a token would be worth if their record stayed as it is.</p>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="method" id="method">
+  <h2>How the value is figured</h2>
+  <p>Implied value = TVL &times; category multiple &times; growth factor &times; age factor. The category multiple is the median market-cap-to-TVL of the snapshot&rsquo;s own token protocols in that category, shrunk toward the global median, so a thin category cannot swing the board. Growth comes from the 7-day TVL change; age from how long the protocol has run with no token recorded. Nothing here predicts whether or when a token launches — the value is this radar&rsquo;s own estimate.</p>
+</section>
+
+<section class="controls">
+  <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search">
+  <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+  <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+  <label class="check"><input id="wl" type="checkbox"> Watchlist only</label>
+  <select id="sort" aria-label="Sort">
+    <option value="rank">Sort: rank</option>
+    <option value="value">Sort: implied value</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="change">Sort: 7-day change</option>
+    <option value="age">Sort: age</option>
+  </select>
+</section>
+
+<p class="count" id="count"></p>
+
+<table id="board">
+  <thead>
+    <tr>
+      <th data-sort="rank">#</th>
+      <th data-sort="name">Protocol</th>
+      <th data-sort="category">Category</th>
+      <th>Chains</th>
+      <th data-sort="tvl">TVL</th>
+      <th data-sort="change">7d</th>
+      <th data-sort="age">Age</th>
+      <th data-sort="value">Implied value</th>
+    </tr>
+  </thead>
+  <tbody id="rows"></tbody>
+</table>
+
+<section id="detail" class="detail" hidden></section>
+
+<section class="live">
+  <h2>Already trading — set aside</h2>
+  <p class="sub">These protocols already have a token with a market cap, so they are not ranked. They are the comparables the multiples come from; the ten largest by market cap are shown.</p>
+  <table id="liveTable">
+    <thead><tr><th>Protocol</th><th>Category</th><th>TVL</th><th>Market cap</th><th>MCap / TVL</th></tr></thead>
+    <tbody id="liveRows"></tbody>
+  </table>
+</section>
+
+<footer>
+  <p>Data: DefiLlama protocols snapshot, <span id="asof"></span>. A protocol is shown as pre-token when its record carries no CoinGecko id and no symbol — that is what the record says, never proof it has no token. Farm steps name what each step costs and how long it takes; they are suggestions, not advice.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
